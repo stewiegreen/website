@@ -9,7 +9,6 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { MUSWELLBROOK_MUSIC_STRUCTURED_DATA } from "@/lib/structured-data";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Muswellbrook Music";
 const STRUCTURED_DATA_JSON = JSON.stringify(
   MUSWELLBROOK_MUSIC_STRUCTURED_DATA,
 ).replace(/</g, "\\u003c");
