@@ -6,20 +6,23 @@ import {
 } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { MUSWELLBROOK_MUSIC_STRUCTURED_DATA } from "@/lib/structured-data";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Muswellbrook Music";
+const STRUCTURED_DATA_JSON = JSON.stringify(
+  MUSWELLBROOK_MUSIC_STRUCTURED_DATA,
+).replace(/</g, "\\u003c");
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: APP_NAME },
+      { title: "Piano & Beginner Guitar Lessons in Muswellbrook | Muswellbrook Music" },
       {
         name: "description",
         content:
-          "Friendly one-on-one piano lessons in Muswellbrook, NSW. Perfect for complete beginners, kids and adults. $300 per term.",
+          "Friendly, beginner-friendly piano and guitar tuition in Muswellbrook, NSW. One-on-one piano lessons for kids, teens and adults, plus beginner guitar lessons.",
       },
       { name: "theme-color", content: "#171A28" },
     ],
@@ -44,6 +47,10 @@ export const Route = createRootRoute({
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA_JSON }}
+        />
       </head>
       <body>
         <PreviewHostBridge />
